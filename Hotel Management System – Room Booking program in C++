@@ -1,0 +1,88 @@
+#include <iostream>
+using namespace std;
+
+class Hotel {
+private:
+    int roomNo;
+    string customerName;
+    int days;
+    bool booked;
+
+public:
+    Hotel() {
+        roomNo = 0;
+        customerName = "";
+        days = 0;
+        booked = false;
+    }
+
+    void bookRoom() {
+        if (booked) {
+            cout << "\nRoom is already booked!\n";
+            return;
+        }
+
+        cout << "\nEnter Room Number: ";
+        cin >> roomNo;
+
+        cout << "Enter Customer Name: ";
+        cin.ignore();
+        getline(cin, customerName);
+
+        cout << "Enter Number of Days: ";
+        cin >> days;
+
+        booked = true;
+
+        cout << "\nRoom booked successfully!\n";
+        cout << "Room Number: " << roomNo << endl;
+        cout << "Customer Name: " << customerName << endl;
+        cout << "Number of Days: " << days << endl;
+    }
+
+    void displayBooking() {
+        if (!booked) {
+            cout << "\nNo room is currently booked.\n";
+            return;
+        }
+
+        cout << "\n----- Booking Details -----\n";
+        cout << "Room Number: " << roomNo << endl;
+        cout << "Customer Name: " << customerName << endl;
+        cout << "Number of Days: " << days << endl;
+    }
+};
+
+int main() {
+    Hotel hotel;
+    int choice;
+
+    do {
+        cout << "\n===== HOTEL MANAGEMENT SYSTEM =====\n";
+        cout << "1. Book Room\n";
+        cout << "2. Display Booking\n";
+        cout << "3. Exit\n";
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1:
+                hotel.bookRoom();
+                break;
+
+            case 2:
+                hotel.displayBooking();
+                break;
+
+            case 3:
+                cout << "\nThank you!\n";
+                break;
+
+            default:
+                cout << "\nInvalid choice!\n";
+        }
+
+    } while (choice != 3);
+
+    return 0;
+}
